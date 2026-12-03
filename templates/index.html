@@ -10,12 +10,14 @@
     </div>
     <h1 class="hero-title">Candidate evaluation powered by <span class="gradient-text">Machine Learning & AI</span></h1>
     <p class="hero-subtitle">
-      Automate first-pass CV screening, predict target job disciplines with trained vector classifiers, and extract deep competency insights in seconds.
+      Automate first-pass CV screening, predict target job disciplines with trained vector classifiers, and extract deep
+      competency insights in seconds.
     </p>
 
     <div class="hero-buttons">
       <a href="#screen" class="btn-primary-hero">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="17 8 12 3 7 8"></polyline>
           <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -27,275 +29,268 @@
       </a>
     </div>
 
-    <!-- Live Platform Statistics -->
-    <div class="hero-panel" aria-label="System stats panel">
-      <div class="mini-metric">
-        <span class="mini-label">Classification Benchmark</span>
-        <strong class="metric-val">85.3%</strong>
-        <span class="metric-sub">LinearSVC Model</span>
-      </div>
-      <div class="mini-metric">
-        <span class="mini-label">Job Category Scope</span>
-        <strong class="metric-val">25+</strong>
-        <span class="metric-sub">Industry Domains</span>
-      </div>
-      <div class="mini-metric">
-        <span class="mini-label">Average Pipeline Latency</span>
-        <strong class="metric-val">&lt; 1.2s</strong>
-        <span class="metric-sub">Real-Time Extraction</span>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- Screening Form Section -->
-<section class="section section-screening" id="screen">
-  <div class="section-container">
-    <div class="section-header">
-      <h2 class="section-title">Screen Candidate Profile</h2>
-      <p class="section-subtitle">Upload a resume file and optionally include target vacancy requirements for similarity matching.</p>
-    </div>
 
-    <form class="card upload-card" id="screening-form" method="post" action="{{ url_for('predict') }}" enctype="multipart/form-data">
-      
-      <!-- File Dropzone -->
-      <div class="field">
-        <label class="field-label" for="resume_file">Candidate Resume Document <span class="required-star">*</span></label>
-        
-        <label class="dropzone" for="resume_file" id="dropzone">
-          <div class="dropzone-icon">
-            <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="12" y1="18" x2="12" y2="12"></line>
-              <polyline points="9 15 12 12 15 15"></polyline>
-            </svg>
+    <!-- Screening Form Section -->
+    <section class="section section-screening" id="screen">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Screen Candidate Profile</h2>
+          <p class="section-subtitle">Upload a resume file and optionally include target vacancy requirements for
+            similarity matching.</p>
+        </div>
+
+        <form class="card upload-card" id="screening-form" method="post" action="{{ url_for('predict') }}"
+          enctype="multipart/form-data">
+
+          <!-- File Dropzone -->
+          <div class="field">
+            <label class="field-label" for="resume_file">Candidate Resume Document <span
+                class="required-star">*</span></label>
+
+            <label class="dropzone" for="resume_file" id="dropzone">
+              <div class="dropzone-icon">
+                <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 12 15 15"></polyline>
+                </svg>
+              </div>
+              <span class="dropzone-text">Click to choose or drag & drop resume</span>
+              <span class="dropzone-sub">Supported Formats: PDF or DOCX (Max 10MB)</span>
+
+              <div class="file-preview-pill" id="file-preview" style="display: none;">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
+                  <polyline points="13 2 13 9 20 9"></polyline>
+                </svg>
+                <span class="preview-filename" id="filename-display"></span>
+                <button type="button" class="btn-remove-file" id="btn-remove-file" title="Remove file">&times;</button>
+              </div>
+            </label>
+            <input type="file" id="resume_file" name="resume_file" accept=".pdf,.docx" required class="visually-hidden">
           </div>
-          <span class="dropzone-text">Click to choose or drag & drop resume</span>
-          <span class="dropzone-sub">Supported Formats: PDF or DOCX (Max 10MB)</span>
-          
-          <div class="file-preview-pill" id="file-preview" style="display: none;">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path>
-              <polyline points="13 2 13 9 20 9"></polyline>
-            </svg>
-            <span class="preview-filename" id="filename-display"></span>
-            <button type="button" class="btn-remove-file" id="btn-remove-file" title="Remove file">&times;</button>
+
+          <!-- Job Description Field -->
+          <div class="field">
+            <label class="field-label" for="jd_text">
+              Target Job Description
+              <span class="optional-tag">Optional &mdash; Enables Similarity Score</span>
+            </label>
+            <textarea id="jd_text" name="jd_text" rows="6"
+              placeholder="Paste target vacancy requirements, responsibilities, or key skills here..."></textarea>
           </div>
-        </label>
-        <input type="file" id="resume_file" name="resume_file" accept=".pdf,.docx" required class="visually-hidden">
-      </div>
 
-      <!-- Job Description Field -->
-      <div class="field">
-        <label class="field-label" for="jd_text">
-          Target Job Description 
-          <span class="optional-tag">Optional &mdash; Enables TF-IDF Similarity Score</span>
-        </label>
-        <textarea id="jd_text" name="jd_text" rows="6" placeholder="Paste target vacancy requirements, responsibilities, or key skills here..."></textarea>
-      </div>
+          <button type="submit" class="btn-primary" id="btn-submit-screening">
+            <span class="btn-text">Execute Evaluation Pipeline</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
 
-      <button type="submit" class="btn-primary" id="btn-submit-screening">
-        <span class="btn-text">Execute Evaluation Pipeline</span>
-        <svg class="btn-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </button>
-    </form>
-
-    <!-- Loading Animation Overlay -->
-    <div class="loader-overlay" id="loader-overlay" style="display: none;">
-      <div class="loader-card">
-        <div class="spinner"></div>
-        <h3>Evaluating Candidate Data...</h3>
-        <p>Extracting text features, running LinearSVC vector classification, and generating AI insights.</p>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- Workflow Steps Section -->
-<section class="section" id="how-it-works">
-  <div class="section-container">
-    <div class="section-header">
-      <h2 class="section-title">Evaluation Workflow</h2>
-      <p class="section-subtitle">How TalentLens AI converts unformatted text documents into structured hiring intelligence</p>
-    </div>
-    
-    <div class="steps-grid">
-      <div class="step-card">
-        <div class="step-number">01</div>
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-            <polyline points="14 2 14 8 20 8"></polyline>
-          </svg>
+        <!-- Loading Animation Overlay -->
+        <div class="loader-overlay" id="loader-overlay" style="display: none;">
+          <div class="loader-card">
+            <div class="spinner"></div>
+            <h3>Evaluating Candidate Data...</h3>
+            <p>Extracting text features, running LinearSVC vector classification, and generating AI insights.</p>
+          </div>
         </div>
-        <h3>Text Extraction</h3>
-        <p>Parses binary PDF or Word structures into normalized text streams via pdfplumber & python-docx engines.</p>
-      </div>
 
-      <div class="step-card">
-        <div class="step-number">02</div>
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-          </svg>
+      </div>
+    </section>
+
+    <!-- Workflow Steps Section -->
+    <section class="section" id="how-it-works">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Evaluation Workflow</h2>
+          <p class="section-subtitle">How TalentLens AI converts unformatted text documents into structured hiring
+            intelligence</p>
         </div>
-        <h3>ML Feature Vectorization</h3>
-        <p>Applies NLTK stopword filtering and TF-IDF n-gram transformation, then predicts role category with LinearSVC.</p>
-      </div>
 
-      <div class="step-card">
-        <div class="step-number">03</div>
-        <div class="step-icon">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
-            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-          </svg>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-number">01</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </div>
+            <h3>Text Extraction</h3>
+            <p>Parses binary PDF or Word structures into normalized text streams via pdfplumber & python-docx engines.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">02</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3>ML Feature Vectorization</h3>
+            <p>Applies NLTK stopword filtering and TF-IDF n-gram transformation, then predicts role category.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">03</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+                </polygon>
+              </svg>
+            </div>
+            <h3>Intelligence & Fit Report</h3>
+            <p>Generates cosine similarity match percentages, skill gap matrices, and actionable ATS feedback.</p>
+          </div>
         </div>
-        <h3>Intelligence & Fit Report</h3>
-        <p>Generates cosine similarity match percentages, skill gap matrices, and actionable ATS feedback.</p>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- Features Grid -->
-<section class="section section-alt" id="features">
-  <div class="section-container">
-    <div class="section-header">
-      <h2 class="section-title">Core Capability Suite</h2>
-      <p class="section-subtitle">Engineered for recruiters, technical screeners, and hiring managers</p>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-            <line x1="8" y1="21" x2="16" y2="21"></line>
-            <line x1="12" y1="17" x2="12" y2="21"></line>
-          </svg>
+    <!-- Features Grid -->
+    <section class="section section-alt" id="features">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">Core Capability Suite</h2>
+          <p class="section-subtitle">Engineered for recruiters, technical screeners, and hiring managers</p>
         </div>
-        <h3>Category Prediction</h3>
-        <p>Classifies candidate background across 25+ professional categories with high accuracy.</p>
-      </div>
 
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>Category Prediction</h3>
+            <p>Classifies candidate background across 25+ professional categories with high accuracy.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </div>
+            <h3>Skill Matrix Extraction</h3>
+            <p>Identifies present candidate skills and flags missing domain keywords automatically.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </div>
+            <h3>Vector Match Scoring</h3>
+            <p>Calculates exact Cosine Similarity metric between resume vectors and job post requirements.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>ATS Optimization Audit</h3>
+            <p>Provides targeted structural feedback to ensure document passes corporate ATS parsers.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+            </div>
+            <h3>Sub-Second Inference</h3>
+            <p>In-memory vector transformation ensures immediate feedback without screening latency.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                </path>
+              </svg>
+            </div>
+            <h3>Document Insights</h3>
+            <p>Evaluates word counts, completeness scores, and estimated reading time automatically.</p>
+          </div>
         </div>
-        <h3>Skill Matrix Extraction</h3>
-        <p>Identifies present candidate skills and flags missing domain keywords automatically.</p>
       </div>
+    </section>
 
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            <polyline points="15 3 21 3 21 9"></polyline>
-            <line x1="10" y1="14" x2="21" y2="3"></line>
-          </svg>
-        </div>
-        <h3>Vector Match Scoring</h3>
-        <p>Calculates exact Cosine Similarity metric between resume vectors and job post requirements.</p>
-      </div>
+    <!-- Client Side Scripting -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const fileInput = document.getElementById('resume_file');
+        const filenameDisplay = document.getElementById('filename-display');
+        const dropzone = document.getElementById('dropzone');
+        const filePreview = document.getElementById('file-preview');
+        const btnRemoveFile = document.getElementById('btn-remove-file');
+        const screeningForm = document.getElementById('screening-form');
+        const loaderOverlay = document.getElementById('loader-overlay');
 
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-        </div>
-        <h3>ATS Optimization Audit</h3>
-        <p>Provides targeted structural feedback to ensure document passes corporate ATS parsers.</p>
-      </div>
+        function updateFileDisplay() {
+          if (fileInput.files && fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            filenameDisplay.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+            filePreview.style.display = 'inline-flex';
+            dropzone.classList.add('has-file');
+          } else {
+            filenameDisplay.textContent = '';
+            filePreview.style.display = 'none';
+            dropzone.classList.remove('has-file');
+          }
+        }
 
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
-          </svg>
-        </div>
-        <h3>Sub-Second Inference</h3>
-        <p>In-memory vector transformation ensures immediate feedback without screening latency.</p>
-      </div>
+        fileInput.addEventListener('change', updateFileDisplay);
 
-      <div class="feature-card">
-        <div class="feature-icon">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-          </svg>
-        </div>
-        <h3>Document Insights</h3>
-        <p>Evaluates word counts, completeness scores, and estimated reading time automatically.</p>
-      </div>
-    </div>
-  </div>
-</section>
+        if (btnRemoveFile) {
+          btnRemoveFile.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            fileInput.value = '';
+            updateFileDisplay();
+          });
+        }
 
-<!-- Client Side Scripting -->
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const fileInput = document.getElementById('resume_file');
-    const filenameDisplay = document.getElementById('filename-display');
-    const dropzone = document.getElementById('dropzone');
-    const filePreview = document.getElementById('file-preview');
-    const btnRemoveFile = document.getElementById('btn-remove-file');
-    const screeningForm = document.getElementById('screening-form');
-    const loaderOverlay = document.getElementById('loader-overlay');
+        ['dragover', 'dragleave', 'drop'].forEach((eventName) => {
+          dropzone.addEventListener(eventName, (e) => e.preventDefault());
+        });
 
-    function updateFileDisplay() {
-      if (fileInput.files && fileInput.files.length > 0) {
-        const file = fileInput.files[0];
-        filenameDisplay.textContent = `${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-        filePreview.style.display = 'inline-flex';
-        dropzone.classList.add('has-file');
-      } else {
-        filenameDisplay.textContent = '';
-        filePreview.style.display = 'none';
-        dropzone.classList.remove('has-file');
-      }
-    }
+        dropzone.addEventListener('dragover', () => dropzone.classList.add('drag-active'));
+        dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-active'));
+        dropzone.addEventListener('drop', (e) => {
+          dropzone.classList.remove('drag-active');
+          if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+            fileInput.files = e.dataTransfer.files;
+            updateFileDisplay();
+          }
+        });
 
-    fileInput.addEventListener('change', updateFileDisplay);
-
-    if (btnRemoveFile) {
-      btnRemoveFile.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        fileInput.value = '';
-        updateFileDisplay();
-      });
-    }
-
-    ['dragover', 'dragleave', 'drop'].forEach((eventName) => {
-      dropzone.addEventListener(eventName, (e) => e.preventDefault());
-    });
-
-    dropzone.addEventListener('dragover', () => dropzone.classList.add('drag-active'));
-    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-active'));
-    dropzone.addEventListener('drop', (e) => {
-      dropzone.classList.remove('drag-active');
-      if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-        fileInput.files = e.dataTransfer.files;
-        updateFileDisplay();
-      }
-    });
-
-    if (screeningForm) {
-      screeningForm.addEventListener('submit', () => {
-        if (fileInput.files.length > 0) {
-          loaderOverlay.style.display = 'flex';
+        if (screeningForm) {
+          screeningForm.addEventListener('submit', () => {
+            if (fileInput.files.length > 0) {
+              loaderOverlay.style.display = 'flex';
+            }
+          });
         }
       });
-    }
-  });
-</script>
-{% endblock %}
+    </script>
+    {% endblock %}

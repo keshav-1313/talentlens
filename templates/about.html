@@ -6,7 +6,8 @@
   <div class="section-container">
     <div class="hero-meta-badge">Engineering & Science</div>
     <h1 class="page-hero-title">TalentLens AI System Architecture</h1>
-    <p class="page-hero-subtitle">Technical documentation for document parsing, NLP feature extraction, vector classification, and LLM evaluation.</p>
+    <p class="page-hero-subtitle">Technical documentation for document parsing, NLP feature extraction, vector
+      classification, and LLM evaluation.</p>
   </div>
 </section>
 
@@ -16,134 +17,122 @@
       <div class="about-content">
         <h2>System Engineering & Overview</h2>
         <p>
-          TalentLens AI is an enterprise-grade candidate intelligence system designed to automate early-stage resume screening with precision and transparency.
+          TalentLens AI is an enterprise-grade candidate intelligence system designed to automate early-stage resume
+          screening with precision and transparency.
         </p>
         <p>
-          Recruitment teams frequently handle high volumes of unformatted resumes, creating manual bottlenecks and evaluation variance. TalentLens AI combines trained Support Vector classification algorithms with LLM contextual analysis to deliver instant, structured assessment vectors.
+          Recruitment teams frequently handle high volumes of unformatted resumes, creating manual bottlenecks and
+          evaluation variance. TalentLens AI combines trained Support Vector classification algorithms with LLM
+          contextual analysis to deliver instant, structured assessment vectors.
         </p>
         <p>
-          The platform parses PDF and Word documents, cleans text streams using custom NLTK normalization pipelines, maps tf-idf n-gram features against 25+ job categories, and generates role similarity scores.
+          The platform parses PDF and Word documents, cleans text streams using custom NLTK normalization pipelines,
+          maps tf-idf n-gram features against 25+ job categories, and generates role similarity scores.
         </p>
       </div>
 
-      <div class="about-highlights">
-        <div class="highlight-card">
-          <span class="highlight-number">85.3%</span>
-          <span class="highlight-label">Classifier Accuracy</span>
+
+      <section class="section section-alt">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 class="section-title">ML Pipeline Methodology</h2>
+            <p class="section-subtitle">Multi-stage pipeline architecture from raw binary file parsing to AI analysis
+            </p>
+          </div>
+
+          <div class="methodology-grid">
+            <div class="method-card">
+              <div class="method-number">01</div>
+              <h3>Document Ingestion</h3>
+              <p>Parses binary PDF or DOCX file structures in memory using pdfplumber and python-docx without disk
+                caching.</p>
+            </div>
+
+            <div class="method-card">
+              <div class="method-number">02</div>
+              <h3>NLTK Text Cleaning</h3>
+              <p>Strips URLs, email headers, hashtags, punctuation, non-ASCII characters, and English stopwords to build
+                clean text tokens.</p>
+            </div>
+
+            <div class="method-card">
+              <div class="method-number">03</div>
+              <h3>Feature Extraction</h3>
+              <p>Computes Term Frequency-Inverse Document Frequency (TF-IDF) feature vectors across 25+ domain
+                categories.</p>
+            </div>
+
+            <div class="method-card">
+              <div class="method-number">04</div>
+              <h3>LinearSVC Classification</h3>
+              <p>Classifies candidate resume vectors into domain categories using a calibrated Linear Support Vector
+                Classifier.</p>
+            </div>
+
+            <div class="method-card">
+              <div class="method-number">05</div>
+              <h3>Cosine Similarity Match</h3>
+              <p>Evaluates vector alignment between applicant resume text and posted job vacancy text to compute match
+                percentage.</p>
+            </div>
+
+            <div class="method-card">
+              <div class="method-number">06</div>
+              <h3>Groq AI Assessment</h3>
+              <p>Leverages Groq LLaMA 3.3 model to generate structured competency matrices, ATS formatting tips, and
+                action steps.</p>
+            </div>
+          </div>
         </div>
-        <div class="highlight-card">
-          <span class="highlight-number">962</span>
-          <span class="highlight-label">Trained Dataset CVs</span>
+      </section>
+
+      <section class="section">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 class="section-title">Algorithm Performance Comparison</h2>
+            <p class="section-subtitle">Empirical evaluation of candidate classification models evaluated during R&amp;D
+            </p>
+          </div>
+
+          <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Model Architecture</th>
+                  <th>Type</th>
+                  <th>Production Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="selected-row">
+                  <td><strong>LinearSVC</strong></td>
+                  <td>Linear Support Vector Machine</td>
+
+                  <td><span class="table-badge badge-selected">Active Production</span></td>
+                </tr>
+                <tr>
+                  <td>K-Nearest Neighbors (KNN)</td>
+                  <td>Distance-Based Classifier</td>
+                  <td><span class="table-badge badge-tested">Evaluated</span></td>
+                </tr>
+                <tr>
+                  <td>Random Forest Classifier</td>
+                  <td>Ensemble Decision Trees</td>
+                  <td><span class="table-badge badge-tested">Evaluated</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
-        <div class="highlight-card">
-          <span class="highlight-number">25+</span>
-          <span class="highlight-label">Supported Categories</span>
+      </section>
+
+      <section class="section section-alt">
+        <div class="section-container cta-section">
+          <h2>Ready to evaluate candidate CVs?</h2>
+          <p>Run candidate resumes through the TalentLens AI evaluation pipeline now.</p>
+          <a href="{{ url_for('index') }}#screen" class="btn-primary-hero" style="display: inline-flex;">
+            Launch Screening Pipeline
+          </a>
         </div>
-        <div class="highlight-card">
-          <span class="highlight-number">TF-IDF</span>
-          <span class="highlight-label">Vector Space Model</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="section-container">
-    <div class="section-header">
-      <h2 class="section-title">ML Pipeline Methodology</h2>
-      <p class="section-subtitle">Multi-stage pipeline architecture from raw binary file parsing to AI analysis</p>
-    </div>
-
-    <div class="methodology-grid">
-      <div class="method-card">
-        <div class="method-number">01</div>
-        <h3>Document Ingestion</h3>
-        <p>Parses binary PDF or DOCX file structures in memory using pdfplumber and python-docx without disk caching.</p>
-      </div>
-
-      <div class="method-card">
-        <div class="method-number">02</div>
-        <h3>NLTK Text Cleaning</h3>
-        <p>Strips URLs, email headers, hashtags, punctuation, non-ASCII characters, and English stopwords to build clean text tokens.</p>
-      </div>
-
-      <div class="method-card">
-        <div class="method-number">03</div>
-        <h3>Feature Extraction</h3>
-        <p>Computes Term Frequency-Inverse Document Frequency (TF-IDF) feature vectors across 25+ domain categories.</p>
-      </div>
-
-      <div class="method-card">
-        <div class="method-number">04</div>
-        <h3>LinearSVC Classification</h3>
-        <p>Classifies candidate resume vectors into domain categories using a calibrated Linear Support Vector Classifier.</p>
-      </div>
-
-      <div class="method-card">
-        <div class="method-number">05</div>
-        <h3>Cosine Similarity Match</h3>
-        <p>Evaluates vector alignment between applicant resume text and posted job vacancy text to compute match percentage.</p>
-      </div>
-
-      <div class="method-card">
-        <div class="method-number">06</div>
-        <h3>Groq AI Assessment</h3>
-        <p>Leverages Groq LLaMA 3.3 model to generate structured competency matrices, ATS formatting tips, and action steps.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-container">
-    <div class="section-header">
-      <h2 class="section-title">Algorithm Performance Comparison</h2>
-      <p class="section-subtitle">Empirical evaluation of candidate classification models evaluated during R&amp;D</p>
-    </div>
-
-    <div class="comparison-table-wrapper">
-      <table class="comparison-table">
-        <thead>
-          <tr>
-            <th>Model Architecture</th>
-            <th>Type</th>
-            <th>Accuracy Score</th>
-            <th>Production Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="selected-row">
-            <td><strong>LinearSVC</strong></td>
-            <td>Linear Support Vector Machine</td>
-            <td><strong>85.3%</strong></td>
-            <td><span class="table-badge badge-selected">Active Production</span></td>
-          </tr>
-          <tr>
-            <td>K-Nearest Neighbors (KNN)</td>
-            <td>Distance-Based Classifier</td>
-            <td>79.4%</td>
-            <td><span class="table-badge badge-tested">Evaluated</span></td>
-          </tr>
-          <tr>
-            <td>Random Forest Classifier</td>
-            <td>Ensemble Decision Trees</td>
-            <td>73.5%</td>
-            <td><span class="table-badge badge-tested">Evaluated</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="section section-alt">
-  <div class="section-container cta-section">
-    <h2>Ready to evaluate candidate CVs?</h2>
-    <p>Run candidate resumes through the TalentLens AI evaluation pipeline now.</p>
-    <a href="{{ url_for('index') }}#screen" class="btn-primary-hero" style="display: inline-flex;">
-      Launch Screening Pipeline
-    </a>
-  </div>
-</section>
-{% endblock %}
+      </section>
+      {% endblock %}
