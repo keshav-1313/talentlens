@@ -1,0 +1,12 @@
+flask
+scikit-learn
+sentence-transformers
+pandas
+numpy
+nltk
+pdfplumber
+python-docx
+python-dotenv
+groq
+ftfy
+requests
