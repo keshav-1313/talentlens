@@ -10,3 +10,4 @@ python-dotenv
 groq
 ftfy
 requests
+gunicorn
