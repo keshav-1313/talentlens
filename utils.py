@@ -4,15 +4,22 @@ TalentLens AI — Core Processing and Machine Learning Utilities.
 Provides text preprocessing, feature extraction, model artifact loading,
 vector similarity evaluation, and document text metrics analysis.
 """
+
 import os
+
+# Limit CPU thread usage in ML libraries
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+os.environ["TOKENIZERS_PARALLELISM"] = "false"
+
 import re
 import pickle
 from functools import lru_cache
 
 import nltk
 from nltk.corpus import stopwords
-from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
+
 
 nltk.download('stopwords', quiet=True)
 
@@ -116,14 +123,24 @@ def predict_category(raw_resume_text):
     return encoder.inverse_transform([predicted_label])[0]
 
 
+
 @lru_cache(maxsize=1)
 def _load_semantic_model(model_name):
     try:
-        return SentenceTransformer(model_name)
+        # Import only when semantic matching is requested
+        from sentence_transformers import SentenceTransformer
+
+        return SentenceTransformer(
+            model_name,
+            device="cpu"
+        )
+
     except Exception as error:
         raise RuntimeError(
-            f"Unable to load semantic model '{model_name}'. Check your internet connection and model access."
+            f"Unable to load semantic model '{model_name}'. "
+            "Check your internet connection and model access."
         ) from error
+    
 
 
 def match_score(resume_text, jd_text):
@@ -151,3 +168,4 @@ def match_score(resume_text, jd_text):
         raise RuntimeError('Unable to generate semantic similarity embeddings.') from error
 
     return round(max(0.0, min(float(similarity), 1.0)) * 100, 2)
+
